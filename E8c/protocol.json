@@ -1,0 +1,33 @@
+{
+  "id": "E8c-fixed-bytes-v1",
+  "relative_tolerance": "1/100",
+  "wire": "GS1 big endian, one 8-byte header per graph. Contiguous blocks. Zero tail padding only.",
+  "fixed_bits": [0,1,2],
+  "catalog_order": "ABCE",
+  "laws_over_200": [[120,60,20],[119,66,15],[121,57,22],[123,57,20]],
+  "finite": {
+    "P3": {"d":3,"catalogs":["ABC","ABCE"],"tuples":"product","counts":28},
+    "star5": {"d":3,"catalogs":["ABC","ABCE"],"tuples":"product","counts":70},
+    "T_A": {"d":10,"catalogs":["ABCE"],"tuples":"Hamming radius 2 around A^21","counts":231},
+    "T_B": {"d":10,"catalogs":["ABCE"],"tuples":"Hamming radius 2 around A^21","counts":231}
+  },
+  "finite_binary": {
+    "P3": "Exact public catalog construction from verify_z1, all normalized maps.",
+    "star5": "ABC optimum from E8a. For ABCE use the E-vs-ABC map as a fixed diagnostic.",
+    "T_A_T_B": "Role-indexed diagnostic splits, representative analytic readout. Both depth and role caps are upper bounds. Feasibility lower bounds checked independently with single-site witnesses.",
+    "role_splits_ABCE": ["0001","0100","0010","0111","0011"],
+    "decoder": "First symbol in the received class on T_A/T_B. P3 and star5 use a public prerecorded rational harmonic decoder for 0 or 1 bit. At 2 bits use literal symbol indices and the known expectation formula."
+  },
+  "linear": {
+    "graph":"T_A",
+    "control_operators":[1,3],
+    "given":["shared","degree","two","triangle","two4","two5","four","plus","swap","leaf","side"],
+    "widths":[3,4,5],
+    "bits_per_scalar":[1,2,3,4,5,6,7,8,12,16,64],
+    "fixed":"Best omission masks per head and width. Uniform bins over [-1,1], final bin closed. Harmonic interval readout. Binary64 is an unquantized reference.",
+    "learned":"All final A heads via the matching B1 and B2 handoff. Plus all fixed B1 and frozen B2 sources. Quantize a saved linear encoder by its row 1-norm and use bin centers. Binary64 replays saved messages. Include minimax linear readout and all saved trained readouts.",
+    "paired_keys":"Same graph, all fixed 2599 test tuples x 105 requests, one protocol and seed group. No refitting after quantization.",
+    "paired_heads":[["two5","plus",5],["two4","four",4],["triangle","triangle",3]],
+    "controls":"two retains the operator-specific C2 reference. two5 uses the existing five-class Y1 head or the two-view refinement of the triangle for Y3. two4 splits off the second spine class. K=3 reuses one common head as a null control. These are specified heads, not depth optima."
+  }
+}

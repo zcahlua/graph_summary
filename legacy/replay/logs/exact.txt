@@ -1,0 +1,18 @@
+E2 verified 3164 exact ratios and 388 matched cases
+E1 P3 8 1 153 counts, lower certificate used 1
+E1 P3 8 3 153 counts, lower certificate used 1
+E1 P3 8 10 153 counts, lower certificate used 1
+E1 P3 8 30 153 counts, lower certificate used 1
+E1 P3 16 1 561 counts, lower certificate used 1
+E1 P3 16 3 561 counts, lower certificate used 1
+E1 P3 16 10 561 counts, lower certificate used 1
+E1 P3 16 30 561 counts, lower certificate used 1
+E1 K3 8 1 816 counts, lower certificate used 1
+E1 K3 8 3 816 counts, lower certificate used 1
+E1 K3 8 10 816 counts, lower certificate used 1
+E1 K3 8 30 816 counts, lower certificate used 1
+E1 K3 16 1 5984 counts, lower certificate used 1
+E1 K3 16 3 5984 counts, lower certificate used 1
+E1 K3 16 10 5984 counts, lower certificate used 1
+E1 K3 16 30 5984 counts, lower certificate used 1
+E1 total answers 1923584

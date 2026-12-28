@@ -1,0 +1,28 @@
+{
+  "id":"C2-A-v1", "seeds":[82021,82022,82023], "steps":1200,
+  "snapshots":[0,100,300,600,900,1200],"clip":1.0,"temp":[1.5,0.3],
+  "noise_min":0.15, "js_weight":0.1, "codec_lr":0.003,"lookup_lr":0.05,"raw_lr":0.001,
+  "probe_seeds":[31011,31012,31013],"probes_per_seed":4,
+  "candidates":[0.0001,0.0002,0.0005,0.001,0.002,0.005,0.01],
+  "jobs":[
+    ["A1_raw_gnn","edge","raw_gnn",false,false],
+    ["A1_raw_table","edge","raw_table",false,false],
+    ["A1_gnn","edge","gnn",false,false],
+    ["A1_table","edge","table",false,false],
+    ["A1_soft_gnn","soft_edge","gnn",false,false],
+    ["A2_gnn","all","gnn",false,false],
+    ["A2_cycle_gnn","cycle","gnn",false,false],
+    ["A2_table","all","table",false,false],
+    ["A2_cycle_table","cycle","table",false,false],
+    ["A3_raw_gnn","box","raw_gnn",false,false],
+    ["A3_raw_table","box","raw_table",false,false],
+    ["A3_gnn","box","gnn",false,false],
+    ["A3_table","box","table",false,false],
+    ["A3_noise","box","gnn",true,false],
+    ["A3_diverse","box","gnn",false,true],
+    ["A3_both","box","gnn",true,true],
+    ["A3_table_both","box","table",true,true],
+    ["A3_sample","sample","gnn",false,false]
+  ],
+  "handoff":{"all_valid":true,"canonicalize_after_freeze":true,"b1":"flat","b2":"margin"}
+}

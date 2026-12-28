@@ -1,0 +1,28 @@
+{
+  "id": "Server10-v1-B2_followup",
+  "conditions": [
+    "project_shared5",
+    "project_plus3"
+  ],
+  "base": "margin",
+  "variants": [
+    "active_init",
+    "cartesian",
+    "active_cartesian"
+  ],
+  "seeds": [
+    93101,
+    93102,
+    93103,
+    93104,
+    93105,
+    93106,
+    93107,
+    93108,
+    93109,
+    93110
+  ],
+  "active_bias": 1.0,
+  "active_radius": 0.5,
+  "keep_primary_unchanged": true
+}

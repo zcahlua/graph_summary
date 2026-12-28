@@ -1,0 +1,181 @@
+{
+  "id": "Server10-v1-B",
+  "scope": "T_A, ten prespecified paired seeds. Same fixed graph. Independent of C1 and C2.",
+  "seeds": [
+    93101,
+    93102,
+    93103,
+    93104,
+    93105,
+    93106,
+    93107,
+    93108,
+    93109,
+    93110
+  ],
+  "graph": "T_A",
+  "tolerance": 0.01,
+  "cpu_threads": 1,
+  "dtype": "float64",
+  "b1": {
+    "steps": 4000,
+    "lr": 0.003,
+    "clip": 1.0,
+    "reset_after": 400,
+    "record": [
+      0,
+      100,
+      200,
+      400,
+      800,
+      1200,
+      1600,
+      2000,
+      2400,
+      3000,
+      4000
+    ],
+    "primary": [
+      [
+        3,
+        3,
+        "plus"
+      ],
+      [
+        3,
+        4,
+        "swap"
+      ]
+    ],
+    "schedules": [
+      "flat",
+      "restart",
+      "cosine"
+    ],
+    "controls": [
+      [
+        1,
+        3,
+        "plus"
+      ],
+      [
+        1,
+        3,
+        "swap"
+      ],
+      [
+        1,
+        3,
+        "two"
+      ],
+      [
+        3,
+        3,
+        "two"
+      ],
+      [
+        3,
+        3,
+        "four"
+      ],
+      [
+        3,
+        3,
+        "degree"
+      ],
+      [
+        3,
+        3,
+        "swap"
+      ],
+      [
+        3,
+        3,
+        "leaf"
+      ],
+      [
+        3,
+        3,
+        "shared"
+      ],
+      [
+        3,
+        5,
+        "shared"
+      ]
+    ],
+    "control_schedule": "cosine",
+    "independent_initial_decoder": [
+      [
+        3,
+        5,
+        "shared"
+      ]
+    ]
+  },
+  "b2": {
+    "steps": 2000,
+    "batch": 32,
+    "clip": 1.0,
+    "hidden": 16,
+    "wide": 83,
+    "record": [
+      0,
+      200,
+      400,
+      1000,
+      1600,
+      2000
+    ],
+    "recipes": {
+      "flat": [
+        0.003,
+        "flat",
+        0.01
+      ],
+      "fast": [
+        0.02,
+        "flat",
+        0.01
+      ],
+      "decay": [
+        0.02,
+        "cosine",
+        0.01
+      ],
+      "margin": [
+        0.02,
+        "cosine",
+        0.009
+      ]
+    },
+    "anchors": [
+      "project_shared5",
+      "project_plus3"
+    ],
+    "other_controls": [
+      "project_swap3",
+      "project_swap4",
+      "project_shared3"
+    ],
+    "frozen_b1": [
+      "Y3_plus3_flat",
+      "Y3_plus3_restart",
+      "Y3_plus3_cosine",
+      "Y3_swap4_flat",
+      "Y3_swap4_restart",
+      "Y3_swap4_cosine",
+      "Y3_swap3_cosine",
+      "Y3_shared5_cosine"
+    ],
+    "fixed_recipe": "margin",
+    "readers": [
+      "affine",
+      "relu"
+    ],
+    "capacity_control": "project_shared3",
+    "validation_seed": 993001,
+    "test_seed": 993002,
+    "per_law": 128
+  }
+}

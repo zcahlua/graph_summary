@@ -1,0 +1,10 @@
+请在服务器上完整执行这个 GraphSummary_Run.zip。先在新目录解压，阅读根目录 README.md，使用已有的 Python、NumPy 和 PyTorch 环境，核对已有作业和分配给本任务的单张 GPU。只在获授权的资源内运行，遵守服务器的单卡约束。不要改写任何旧记录。
+
+进入 GraphSummary_Run 后，本次只启动一次全量命令
+bash RUN_ALL.sh --with-pilot-training
+
+请实际运行并跟踪至完成。包括 E8a 和 S、E8b 的 C1/C2 复跑及 Server10 新种子、E8c 实际字节测量、E1/E2 重算，以及 E3/E4 的归档核对和 336 项 GPU 新训。不要停在预检或改成校准模式。保存 RUN_DIR。中断时在同版环境用 bash RUN_ALL.sh --resume "$RUN_DIR" 续跑。
+
+验收要求为 STATUS=COMPLETE、PASSED=70/70、根目录 verify_return.py 对结果 ZIP 的 --expect full 核验通过。模型未达到 1% 也要完整保留。请将 RETURN_ZIP 指向的单个 RETURN_COMPLETE_FULL_*.zip 交回给我，同时写明路径、大小、SHA-256 和异常。这个 ZIP 已包含本地分析需要的报告、逐种子数据、权重、消息、误差、证书、配置和日志。
+
+如果确实无法继续，请保留现场，按 README 补打包并交回 RETURN_PARTIAL_*.zip，说明未完成的阶段和恢复条件。不要只交终端输出，也不要把旧结果冒充本轮新训练。

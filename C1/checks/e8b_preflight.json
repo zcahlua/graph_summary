@@ -1,0 +1,645 @@
+{
+  "scope": "fixed T_A; no training",
+  "frontier": {
+    "H1": {
+      "physical_edges": 20,
+      "view_edges": 17,
+      "labeled": [
+        0,
+        0,
+        0,
+        130944,
+        129137976,
+        17179852800
+      ],
+      "proper_exact_k": [
+        0,
+        0,
+        0,
+        21824,
+        5358925,
+        137795603
+      ],
+      "proper_at_most_5": 143176352,
+      "cycle_maps": 105600,
+      "budget_feasible": 10560
+    },
+    "H": {
+      "physical_edges": 45,
+      "view_edges": 36,
+      "labeled": [
+        0,
+        0,
+        0,
+        3012,
+        2993712,
+        572810040
+      ],
+      "proper_exact_k": [
+        0,
+        0,
+        0,
+        502,
+        124236,
+        4648930
+      ],
+      "proper_at_most_5": 4773668,
+      "cycle_maps": 160,
+      "budget_feasible": 16
+    },
+    "H3": {
+      "physical_edges": 53,
+      "view_edges": 41,
+      "labeled": [
+        0,
+        0,
+        0,
+        1200,
+        1382160,
+        280306560
+      ],
+      "proper_exact_k": [
+        0,
+        0,
+        0,
+        200,
+        57390,
+        2278398
+      ],
+      "proper_at_most_5": 2335988,
+      "cycle_maps": 40,
+      "budget_feasible": 4
+    }
+  },
+  "all_tables": {
+    "Y1-plus-w3": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y1-plus-w4": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y1-plus-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    },
+    "Y1-swap-w3": {
+      "exact": "3/203",
+      "percent": 1.477832512315271,
+      "passes": false,
+      "max_mass": "3/4",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y1-swap-w4": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y1-swap-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    },
+    "Y1-leaf-w3": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y1-leaf-w4": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y1-leaf-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    },
+    "Y1-shared-w3": {
+      "exact": "1/51",
+      "percent": 1.9607843137254901,
+      "passes": false,
+      "max_mass": "1",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y1-shared-w4": {
+      "exact": "1/51",
+      "percent": 1.9607843137254901,
+      "passes": false,
+      "max_mass": "1",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y1-shared-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    },
+    "Y3-plus-w3": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y3-plus-w4": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y3-plus-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    },
+    "Y3-swap-w3": {
+      "exact": "1/61",
+      "percent": 1.639344262295082,
+      "passes": false,
+      "max_mass": "5/6",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y3-swap-w4": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y3-swap-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    },
+    "Y3-leaf-w3": {
+      "exact": "7/607",
+      "percent": 1.1532125205930808,
+      "passes": false,
+      "max_mass": "7/12",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y3-leaf-w4": {
+      "exact": "1/101",
+      "percent": 0.9900990099009901,
+      "passes": true,
+      "max_mass": "1/2",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y3-leaf-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    },
+    "Y3-shared-w3": {
+      "exact": "1/51",
+      "percent": 1.9607843137254901,
+      "passes": false,
+      "max_mass": "1",
+      "omissions": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "coordinate_orbits": 923
+    },
+    "Y3-shared-w4": {
+      "exact": "1/51",
+      "percent": 1.9607843137254901,
+      "passes": false,
+      "max_mass": "1",
+      "omissions": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "coordinate_orbits": 52
+    },
+    "Y3-shared-w5": {
+      "exact": "0",
+      "percent": 0.0,
+      "passes": true,
+      "max_mass": "0",
+      "omissions": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "coordinate_orbits": 1
+    }
+  },
+  "st": {
+    "conditional_moves": {
+      "A1": {
+        "moves": 476,
+        "min_tangent_minus_actual": -2.7755575615628914e-17,
+        "max_tangent_minus_actual": 0.0,
+        "tangent_improves_actual_worsens": 0,
+        "tangent_nonnegative_actual_improves": 0
+      },
+      "A2": {
+        "moves": 476,
+        "min_tangent_minus_actual": -2.7755575615628914e-17,
+        "max_tangent_minus_actual": 0.13207547169811318,
+        "tangent_improves_actual_worsens": 0,
+        "tangent_nonnegative_actual_improves": 2
+      },
+      "Box": {
+        "moves": 476,
+        "min_tangent_minus_actual": -0.9700809435017408,
+        "max_tangent_minus_actual": -0.0003350673451736341,
+        "tangent_improves_actual_worsens": 24,
+        "tangent_nonnegative_actual_improves": 0
+      },
+      "Sample": {
+        "moves": 476,
+        "min_tangent_minus_actual": -2.502226059767886,
+        "max_tangent_minus_actual": -0.008128212862042338,
+        "tangent_improves_actual_worsens": 214,
+        "tangent_nonnegative_actual_improves": 0
+      }
+    },
+    "softmax_pullback_abs_error": 0.0
+  }
+}

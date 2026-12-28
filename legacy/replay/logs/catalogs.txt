@@ -1,0 +1,7 @@
+mixture 384 laws. Verified maximum fixed-length cost: 9 bits for each design.
+dir01 384 laws. Verified maximum fixed-length cost: 9 bits for each design.
+dir1 384 laws. Verified maximum fixed-length cost: 9 bits for each design.
+dir10 384 laws. Verified maximum fixed-length cost: 9 bits for each design.
+box 384 laws. Verified maximum fixed-length cost: 6 bits for each design.
+multiscale 384 laws. Verified maximum fixed-length cost: 9 bits for each design.
+matched 256 laws. Verified maximum fixed-length cost: 8 bits for each design.

@@ -1,0 +1,68 @@
+{
+  "scope": "Y = M_s X. Center-imputed coordinate projections. Population MSE per scalar.",
+  "law": "Whole-array 50/50 mixture of iid uniform and iid two-endpoint inputs; uncorrelated across entries.",
+  "imputation": "1.02",
+  "normalized_variance": "2/3",
+  "Y1": {
+    "norm_squared": "143/16",
+    "min_mse_affine": "143/3150000",
+    "min_mse_decimal": 4.5396825396825395e-05,
+    "fixed_projections": {
+      "five_cycle": {
+        "mse": "143/3150000",
+        "worst_relative": "1/100",
+        "worst_percent": 1.0,
+        "uniform_pass": true
+      },
+      "swap": {
+        "mse": "143/3150000",
+        "worst_relative": "3/200",
+        "worst_percent": 1.5,
+        "uniform_pass": false
+      },
+      "one_leaf": {
+        "mse": "143/3150000",
+        "worst_relative": "1/100",
+        "worst_percent": 1.0,
+        "uniform_pass": true
+      },
+      "shared": {
+        "mse": "143/3150000",
+        "worst_relative": "1/50",
+        "worst_percent": 2.0,
+        "uniform_pass": false
+      }
+    }
+  },
+  "Y3": {
+    "norm_squared": "1222393/165888",
+    "min_mse_affine": "1222393/32659200000",
+    "min_mse_decimal": 3.74287490201842e-05,
+    "fixed_projections": {
+      "five_cycle": {
+        "mse": "1222393/32659200000",
+        "worst_relative": "1/100",
+        "worst_percent": 1.0,
+        "uniform_pass": true
+      },
+      "swap": {
+        "mse": "1222393/32659200000",
+        "worst_relative": "1/60",
+        "worst_percent": 1.6666666666666667,
+        "uniform_pass": false
+      },
+      "one_leaf": {
+        "mse": "1222393/32659200000",
+        "worst_relative": "7/600",
+        "worst_percent": 1.1666666666666667,
+        "uniform_pass": false
+      },
+      "shared": {
+        "mse": "1222393/32659200000",
+        "worst_relative": "1/50",
+        "worst_percent": 2.0,
+        "uniform_pass": false
+      }
+    }
+  }
+}

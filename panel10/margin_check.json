@@ -1,0 +1,36 @@
+{
+  "id": "Server10-v1-margin_check",
+  "scope": "Auxiliary precision controls, separate from primary B1",
+  "rho_train": 0.009,
+  "rho_eval": 0.01,
+  "schedules": [
+    "flat",
+    "cosine"
+  ],
+  "conditions": [
+    [
+      3,
+      3,
+      "plus"
+    ],
+    [
+      3,
+      4,
+      "swap"
+    ]
+  ],
+  "seeds": [
+    93101,
+    93102,
+    93103,
+    93104,
+    93105,
+    93106,
+    93107,
+    93108,
+    93109,
+    93110
+  ],
+  "steps": 4000,
+  "lr": 0.003
+}

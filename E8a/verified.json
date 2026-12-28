@@ -1,0 +1,317 @@
+{
+  "experiment": "E8a",
+  "d": 3,
+  "ordered_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "laws_over_200": [
+    [
+      120,
+      60,
+      20
+    ],
+    [
+      119,
+      66,
+      15
+    ],
+    [
+      121,
+      57,
+      22
+    ],
+    [
+      123,
+      57,
+      20
+    ]
+  ],
+  "queries": 70,
+  "ABC_tuples": 243,
+  "ABC_table_entries": 17010,
+  "acceptance_target_percent": 1,
+  "results": {
+    "L0": {
+      "roles": "00000",
+      "binary_schemes": 3,
+      "one_bit_ABC_max_relative_exact": "6280727473997288513990490143/522575755974501864513990490143",
+      "one_bit_ABC_optimum_percent": 1.2018788476485973,
+      "isolated_at_each_node": "BBBBB",
+      "worst_query": [
+        5,
+        1,
+        1,
+        1
+      ],
+      "two_inputs_same_message": [
+        "AAAAA",
+        "CCAAA"
+      ],
+      "minimum_symbols": {
+        "ABC": 3,
+        "ABCE": 4
+      },
+      "minimum_fixed_bits": {
+        "ABC": 2,
+        "ABCE": 2
+      }
+    },
+    "L1": {
+      "roles": "01222",
+      "binary_schemes": 27,
+      "one_bit_ABC_max_relative_exact": "46840229685320642190111109/4385522434964936539790111109",
+      "one_bit_ABC_optimum_percent": 1.06806498837795,
+      "isolated_at_each_node": "BABBB",
+      "worst_query": [
+        1,
+        5,
+        1,
+        1
+      ],
+      "two_inputs_same_message": [
+        "ACAAA",
+        "CBCAA"
+      ],
+      "minimum_symbols": {
+        "ABC": 3,
+        "ABCE": 4
+      },
+      "minimum_fixed_bits": {
+        "ABC": 2,
+        "ABCE": 2
+      }
+    },
+    "L2": {
+      "roles": "01233",
+      "binary_schemes": 81,
+      "one_bit_ABC_max_relative_exact": "46840229685320642190111109/4385522434964936539790111109",
+      "one_bit_ABC_optimum_percent": 1.06806498837795,
+      "isolated_at_each_node": "BABBB",
+      "worst_query": [
+        1,
+        5,
+        1,
+        1
+      ],
+      "two_inputs_same_message": [
+        "ACAAA",
+        "CBCAA"
+      ],
+      "minimum_symbols": {
+        "ABC": 3,
+        "ABCE": 4
+      },
+      "minimum_fixed_bits": {
+        "ABC": 2,
+        "ABCE": 2
+      }
+    },
+    "independent": {
+      "roles": "01234",
+      "binary_schemes": 243,
+      "one_bit_ABC_max_relative_exact": "46840229685320642190111109/4385522434964936539790111109",
+      "one_bit_ABC_optimum_percent": 1.06806498837795,
+      "isolated_at_each_node": "BABAB",
+      "worst_query": [
+        1,
+        5,
+        1,
+        1
+      ],
+      "two_inputs_same_message": [
+        "ACAAA",
+        "CBCAA"
+      ],
+      "minimum_symbols": {
+        "ABC": 3,
+        "ABCE": 4
+      },
+      "minimum_fixed_bits": {
+        "ABC": 2,
+        "ABCE": 2
+      }
+    }
+  },
+  "E_isolation": [
+    {
+      "vertex": 1,
+      "other": "A",
+      "query": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "lower_error": "7544313/484027513"
+    },
+    {
+      "vertex": 1,
+      "other": "C",
+      "query": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "lower_error": "208716197/14538438583"
+    },
+    {
+      "vertex": 1,
+      "other": "B",
+      "query": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "lower_error": "2701291126860/169227741589549"
+    },
+    {
+      "vertex": 4,
+      "other": "A",
+      "query": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "lower_error": "21600972477/1447869111677"
+    },
+    {
+      "vertex": 4,
+      "other": "C",
+      "query": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "lower_error": "3537263437/258348494135"
+    },
+    {
+      "vertex": 4,
+      "other": "B",
+      "query": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "lower_error": "1664486882296380/105498146296292647"
+    },
+    {
+      "vertex": 3,
+      "other": "A",
+      "query": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "lower_error": "21600972477/1447869111677"
+    },
+    {
+      "vertex": 3,
+      "other": "C",
+      "query": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "lower_error": "3537263437/258348494135"
+    },
+    {
+      "vertex": 3,
+      "other": "B",
+      "query": [
+        1,
+        1,
+        4,
+        1
+      ],
+      "lower_error": "1664486882296380/105498146296292647"
+    },
+    {
+      "vertex": 0,
+      "other": "A",
+      "query": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "lower_error": "18652582557/1193956315357"
+    },
+    {
+      "vertex": 0,
+      "other": "C",
+      "query": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "lower_error": "171045301941/11955043677199"
+    },
+    {
+      "vertex": 0,
+      "other": "B",
+      "query": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "lower_error": "507854198640/30746948778401"
+    },
+    {
+      "vertex": 2,
+      "other": "A",
+      "query": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "lower_error": "1743796991/129804806591"
+    },
+    {
+      "vertex": 2,
+      "other": "C",
+      "query": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "lower_error": "86596144267/7017028449161"
+    },
+    {
+      "vertex": 2,
+      "other": "B",
+      "query": [
+        1,
+        4,
+        1,
+        1
+      ],
+      "lower_error": "103499174761200/6755215989104437"
+    }
+  ]
+}

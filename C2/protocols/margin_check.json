@@ -1,0 +1,11 @@
+{
+  "id":"after-C2-precision-control",
+  "scope":"post hoc only, frozen exogenous B1 positive assignments",
+  "rho_train":0.009,
+  "rho_eval":0.01,
+  "schedules":["flat","cosine"],
+  "conditions":[[3,3,"plus"],[3,4,"swap"]],
+  "seeds":[82021,82022,82023],
+  "steps":4000,
+  "lr":0.003
+}

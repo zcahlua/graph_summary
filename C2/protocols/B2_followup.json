@@ -1,0 +1,10 @@
+{
+  "id": "B2-diagnostic-after-primary",
+  "conditions": ["project_shared5","project_plus3"],
+  "base": "margin",
+  "variants": ["active_init","cartesian","active_cartesian"],
+  "seeds":[82021,82022,82023],
+  "active_bias":1.0,
+  "active_radius":0.5,
+  "keep_primary_unchanged":true
+}
