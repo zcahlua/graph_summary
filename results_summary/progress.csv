@@ -1,0 +1,71 @@
+stage,status,attempt,seconds,exit_code,depends_on,reason,logs
+runner_tests,passed,1,2.489,0,,,logs/runner_tests.1.log logs/runner_tests.1.stderr.log
+E8a,passed,1,0.952,0,,,logs/E8a.1.json logs/E8a.1.stderr.log
+Z1,passed,1,1.254,0,,,logs/Z1.1.json logs/Z1.1.stderr.log
+S_views,passed,1,1.58,0,,,logs/S_views.1.log logs/S_views.1.stderr.log
+S_period,passed,1,1.002,0,,,logs/S_period.1.log logs/S_period.1.stderr.log
+S_fifth,passed,1,0.526,0,,,logs/S_fifth.1.log logs/S_fifth.1.stderr.log
+S_swap,passed,1,0.195,0,,,logs/S_swap.1.log logs/S_swap.1.stderr.log
+S_trees09,passed,1,4.706,0,,,logs/S_trees09.1.log logs/S_trees09.1.stderr.log
+S_walk5,passed,1,0.957,0,,,logs/S_walk5.1.log logs/S_walk5.1.stderr.log
+S_counts,passed,1,5.059,0,,,logs/S_counts.1.json logs/S_counts.1.stderr.log
+S_MSE,passed,1,0.097,0,,,logs/S_MSE.1.json logs/S_MSE.1.stderr.log
+S_transfer,passed,1,0.501,0,,,logs/S_transfer.1.json logs/S_transfer.1.stderr.log
+S_bounds,passed,1,13.107,0,,,logs/S_bounds.1.json logs/S_bounds.1.stderr.log
+S_matrix,passed,1,0.206,0,S_views S_period S_fifth S_swap S_trees09 S_walk5 S_counts S_MSE S_transfer S_bounds,,logs/S_matrix.1.json logs/S_matrix.1.stderr.log
+C1_tests,passed,1,4.915,0,S_matrix,,logs/C1_tests.1.log logs/C1_tests.1.stderr.log
+C1_train,passed,1,85.5,0,C1_tests,,logs/C1_train.1.log logs/C1_train.1.stderr.log
+C1_replay,passed,1,9.113,0,C1_train,,logs/C1_replay.1.json logs/C1_replay.1.stderr.log
+C1_independent,passed,1,3.158,0,C1_train,,logs/C1_independent.1.json logs/C1_independent.1.stderr.log
+C1_diagnostics,passed,1,10.879,0,C1_train,,logs/C1_diagnostics.1.json logs/C1_diagnostics.1.stderr.log
+C2_init,passed,1,3.36,0,S_matrix,,logs/C2_init.1.log logs/C2_init.1.stderr.log
+C2_tests,passed,1,7.468,0,C2_init,,logs/C2_tests.1.log logs/C2_tests.1.stderr.log
+C2_B1,passed,1,230.697,0,C2_tests,,logs/C2_B1.1.log logs/C2_B1.1.stderr.log
+C2_B1_replay,passed,1,42.744,0,C2_B1,,logs/C2_B1_replay.1.json logs/C2_B1_replay.1.stderr.log
+C2_B2,passed,1,353.977,0,C2_B1_replay,,logs/C2_B2.1.log logs/C2_B2.1.stderr.log
+C2_B2_replay,passed,1,175.86,0,C2_B2,,logs/C2_B2_replay.1.log logs/C2_B2_replay.1.stderr.log
+C2_B2_extra,passed,1,70.508,0,C2_B2_replay,,logs/C2_B2_extra.1.log logs/C2_B2_extra.1.stderr.log
+C2_extra_replay,passed,1,16.759,0,C2_B2_extra,,logs/C2_extra_replay.1.json logs/C2_extra_replay.1.stderr.log
+C2_A,passed,1,278.337,0,C2_extra_replay,,logs/C2_A.1.log logs/C2_A.1.stderr.log
+C2_A_replay,passed,1,85.267,0,C2_A,,logs/C2_A_replay.1.log logs/C2_A_replay.1.stderr.log
+C2_link,passed,1,358.842,0,C2_A_replay,,logs/C2_link.1.log logs/C2_link.1.stderr.log
+C2_link_replay,passed,1,118.225,0,C2_link,,logs/C2_link_replay.1.log logs/C2_link_replay.1.stderr.log
+C2_precision,passed,1,67.936,0,C2_link_replay,,logs/C2_precision.1.log logs/C2_precision.1.stderr.log
+C2_rounding,passed,1,4.09,0,C2_link_replay,,logs/C2_rounding.1.log logs/C2_rounding.1.stderr.log
+C2_frozen,passed,1,8.676,0,C2_link_replay,,logs/C2_frozen.1.log logs/C2_frozen.1.stderr.log
+C2_saturation,passed,1,7.541,0,C2_link_replay,,logs/C2_saturation.1.log logs/C2_saturation.1.stderr.log
+C2_audit,passed,1,24.921,0,C2_precision C2_rounding C2_frozen C2_saturation,,logs/C2_audit.1.json logs/C2_audit.1.stderr.log
+C2_figures,passed,1,0.092,0,C2_audit,,logs/C2_figures.1.log logs/C2_figures.1.stderr.log
+Server10_init,passed,1,4.543,0,S_matrix,,logs/Server10_init.1.log logs/Server10_init.1.stderr.log
+Server10_tests,passed,1,8.561,0,Server10_init,,logs/Server10_tests.1.log logs/Server10_tests.1.stderr.log
+Server10_B1,passed,1,779.716,0,Server10_tests,,logs/Server10_B1.1.log logs/Server10_B1.1.stderr.log
+Server10_B1_replay,passed,1,131.486,0,Server10_B1,,logs/Server10_B1_replay.1.json logs/Server10_B1_replay.1.stderr.log
+Server10_B2,passed,1,1163.722,0,Server10_B1_replay,,logs/Server10_B2.1.log logs/Server10_B2.1.stderr.log
+Server10_B2_replay,passed,1,578.771,0,Server10_B2,,logs/Server10_B2_replay.1.log logs/Server10_B2_replay.1.stderr.log
+Server10_B2_extra,passed,1,236.818,0,Server10_B2_replay,,logs/Server10_B2_extra.1.log logs/Server10_B2_extra.1.stderr.log
+Server10_extra_replay,passed,1,55.193,0,Server10_B2_extra,,logs/Server10_extra_replay.1.json logs/Server10_extra_replay.1.stderr.log
+Server10_A,passed,1,918.41,0,Server10_extra_replay,,logs/Server10_A.1.log logs/Server10_A.1.stderr.log
+Server10_A_replay,passed,1,277.596,0,Server10_A,,logs/Server10_A_replay.1.log logs/Server10_A_replay.1.stderr.log
+Server10_link,passed,1,1061.31,0,Server10_A_replay,,logs/Server10_link.1.log logs/Server10_link.1.stderr.log
+Server10_link_replay,passed,1,325.442,0,Server10_link,,logs/Server10_link_replay.1.log logs/Server10_link_replay.1.stderr.log
+Server10_precision,passed,1,195.9,0,Server10_link_replay,,logs/Server10_precision.1.log logs/Server10_precision.1.stderr.log
+Server10_rounding,passed,1,6.546,0,Server10_link_replay,,logs/Server10_rounding.1.log logs/Server10_rounding.1.stderr.log
+Server10_frozen,passed,1,18.741,0,Server10_link_replay,,logs/Server10_frozen.1.log logs/Server10_frozen.1.stderr.log
+Server10_saturation,passed,1,19.989,0,Server10_link_replay,,logs/Server10_saturation.1.log logs/Server10_saturation.1.stderr.log
+Server10_audit,passed,1,70.591,0,Server10_precision Server10_rounding Server10_frozen Server10_saturation,,logs/Server10_audit.1.json logs/Server10_audit.1.stderr.log
+Server10_figures,passed,1,0.162,0,Server10_audit,,logs/Server10_figures.1.log logs/Server10_figures.1.stderr.log
+calibration_comparison,passed,1,0.582,0,C1_replay C1_independent C2_audit,,logs/calibration_comparison.1.json logs/calibration_comparison.1.stderr.log
+E8c_finite,passed,1,36.471,0,S_matrix Z1 E8a runner_tests,,logs/E8c_finite.1.log logs/E8c_finite.1.stderr.log
+E8c_frozen,passed,1,241.648,0,Server10_link_replay S_matrix,,logs/E8c_frozen.1.log logs/E8c_frozen.1.stderr.log
+E8c_audit,passed,1,7.788,0,E8c_finite E8c_frozen,,logs/E8c_audit.1.json logs/E8c_audit.1.stderr.log
+legacy_tests,passed,1,2.73,0,,,logs/legacy_tests.1.log logs/legacy_tests.1.stderr.log
+pilot_plan,passed,1,0.076,0,legacy_tests,,logs/pilot_plan.1.log logs/pilot_plan.1.stderr.log
+E1,passed,1,130.174,0,pilot_plan,,logs/E1.1.log logs/E1.1.stderr.log
+E2,passed,1,3.472,0,pilot_plan,,logs/E2.1.log logs/E2.1.stderr.log
+E1_E2_exact,passed,1,15.761,0,E1 E2,,logs/E1_E2_exact.1.log logs/E1_E2_exact.1.stderr.log
+catalogs,passed,1,12.326,0,,,logs/catalogs.1.log logs/catalogs.1.stderr.log
+pilot_inputs,passed,1,0.462,0,,,logs/pilot_inputs.1.log logs/pilot_inputs.1.stderr.log
+E3_E4_replay,passed,1,11.652,0,pilot_inputs,,logs/E3_E4_replay.1.log logs/E3_E4_replay.1.stderr.log
+archived_tables,passed,1,1.639,0,E3_E4_replay,,logs/archived_tables.1.log logs/archived_tables.1.stderr.log
+E3_E4_train,passed,2,22865.303,0,pilot_inputs,,logs/E3_E4_train.2.log logs/E3_E4_train.2.stderr.log
+E3_E4_audit,passed,1,5.976,0,E3_E4_train,,logs/E3_E4_audit.1.log logs/E3_E4_audit.1.stderr.log
