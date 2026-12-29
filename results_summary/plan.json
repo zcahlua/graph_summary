@@ -1,0 +1,1171 @@
+[
+  {
+    "name": "runner_tests",
+    "cwd": ".",
+    "argv": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E8a",
+    "cwd": "E8a",
+    "argv": [
+      "verify_e8a.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "Z1",
+    "cwd": "E8c",
+    "argv": [
+      "verify_z1.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "S_views",
+    "cwd": "S",
+    "argv": [
+      "verify_prechecks.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "S_period",
+    "cwd": "S",
+    "argv": [
+      "verify_budget_cases.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "S_fifth",
+    "cwd": "S",
+    "argv": [
+      "verify_fifth_role.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "S_swap",
+    "cwd": "S",
+    "argv": [
+      "verify_swap.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "S_trees09",
+    "cwd": "S",
+    "argv": [
+      "verify09.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "S_walk5",
+    "cwd": "S",
+    "argv": [
+      "verify_walk5.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "S_counts",
+    "cwd": "C1",
+    "argv": [
+      "verify_structure.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "S_MSE",
+    "cwd": "C1",
+    "argv": [
+      "verify_mse.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "S_transfer",
+    "cwd": "C1",
+    "argv": [
+      "verify_transfer.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "S_bounds",
+    "cwd": "C1",
+    "argv": [
+      "verify_e8b.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "S_matrix",
+    "cwd": "S",
+    "argv": [
+      "matrix.py"
+    ],
+    "after": [
+      "S_views",
+      "S_period",
+      "S_fifth",
+      "S_swap",
+      "S_trees09",
+      "S_walk5",
+      "S_counts",
+      "S_MSE",
+      "S_transfer",
+      "S_bounds"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "C1_tests",
+    "cwd": "C1",
+    "argv": [
+      "-m",
+      "unittest",
+      "discover",
+      "-v"
+    ],
+    "after": [
+      "S_matrix"
+    ],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C1_train",
+    "cwd": "C1",
+    "argv": [
+      "e8b_run.py",
+      "--out",
+      "@C1"
+    ],
+    "after": [
+      "C1_tests"
+    ],
+    "outputs": [
+      "C1"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C1_replay",
+    "cwd": "C1",
+    "argv": [
+      "verify_run.py",
+      "@C1"
+    ],
+    "after": [
+      "C1_train"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "C1_independent",
+    "cwd": "C1",
+    "argv": [
+      "audit_calibration.py",
+      "@C1"
+    ],
+    "after": [
+      "C1_train"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "C1_diagnostics",
+    "cwd": "C1",
+    "argv": [
+      "diagnose_e8b.py",
+      "@C1"
+    ],
+    "after": [
+      "C1_train"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "C2_init",
+    "cwd": ".",
+    "argv": [
+      "tools/prepare_runtime.py",
+      "C2",
+      "@C2/runtime"
+    ],
+    "after": [
+      "S_matrix"
+    ],
+    "outputs": [
+      "C2/runtime"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_tests",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "after": [
+      "C2_init"
+    ],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_B1",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "b1.py",
+      "--out",
+      "@C2/results/b1"
+    ],
+    "after": [
+      "C2_tests"
+    ],
+    "outputs": [
+      "C2/results/b1"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_B1_replay",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "verify_b1.py",
+      "@C2/results/b1"
+    ],
+    "after": [
+      "C2_B1"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "C2_B2",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "b2.py",
+      "--b1",
+      "@C2/results/b1",
+      "--out",
+      "@C2/results/b2"
+    ],
+    "after": [
+      "C2_B1_replay"
+    ],
+    "outputs": [
+      "C2/results/b2"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_B2_replay",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "verify_b2.py",
+      "--b1",
+      "@C2/results/b1",
+      "--out",
+      "@C2/results/b2",
+      "--report",
+      "@C2/results/replay_receipts/b2_replay.json"
+    ],
+    "after": [
+      "C2_B2"
+    ],
+    "outputs": [
+      "C2/results/replay_receipts/b2_replay.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_B2_extra",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "b2_diagnostic.py",
+      "--b2",
+      "@C2/results/b2",
+      "--out",
+      "@C2/results/b2_extra"
+    ],
+    "after": [
+      "C2_B2_replay"
+    ],
+    "outputs": [
+      "C2/results/b2_extra"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_extra_replay",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "verify_extra.py",
+      "@C2/results/b2_extra",
+      "@C2/results/b2"
+    ],
+    "after": [
+      "C2_B2_extra"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "C2_A",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "stage_a.py",
+      "--b-root",
+      "@C2/results",
+      "--probe",
+      "checks/A_probe.json",
+      "--out",
+      "@C2/results/a"
+    ],
+    "after": [
+      "C2_extra_replay"
+    ],
+    "outputs": [
+      "C2/results/a"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_A_replay",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "verify_a.py",
+      "--b-root",
+      "@C2/results",
+      "--out",
+      "@C2/results/a",
+      "--report",
+      "@C2/results/replay_receipts/a_replay.json"
+    ],
+    "after": [
+      "C2_A"
+    ],
+    "outputs": [
+      "C2/results/replay_receipts/a_replay.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_link",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "transfer.py",
+      "--a",
+      "@C2/results/a",
+      "--out",
+      "@C2/results/link"
+    ],
+    "after": [
+      "C2_A_replay"
+    ],
+    "outputs": [
+      "C2/results/link"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_link_replay",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "verify_transfer.py",
+      "--a",
+      "@C2/results/a",
+      "--out",
+      "@C2/results/link",
+      "--report",
+      "@C2/results/replay_receipts/link_replay.json"
+    ],
+    "after": [
+      "C2_link"
+    ],
+    "outputs": [
+      "C2/results/replay_receipts/link_replay.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_precision",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "precision.py",
+      "--root",
+      "@C2/results",
+      "--out",
+      "@C2/results/precision"
+    ],
+    "after": [
+      "C2_link_replay"
+    ],
+    "outputs": [
+      "C2/results/precision"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_rounding",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "rounding_check.py",
+      "@C2/results",
+      "--out",
+      "@C2/results/replay_receipts/rounding.csv"
+    ],
+    "after": [
+      "C2_link_replay"
+    ],
+    "outputs": [
+      "C2/results/replay_receipts/rounding.csv"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_frozen",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "frozen_encoder.py",
+      "--a",
+      "@C2/results/a",
+      "--b1",
+      "@C2/results/b1",
+      "--out",
+      "@C2/results/replay_receipts/encoder_counterfactual.json"
+    ],
+    "after": [
+      "C2_link_replay"
+    ],
+    "outputs": [
+      "C2/results/replay_receipts/encoder_counterfactual.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_saturation",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "saturation_audit.py",
+      "@C2/results/a",
+      "--out",
+      "@C2/results/replay_receipts/saturation_audit.json"
+    ],
+    "after": [
+      "C2_link_replay"
+    ],
+    "outputs": [
+      "C2/results/replay_receipts/saturation_audit.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "C2_audit",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "audit_release.py",
+      "@C2/results",
+      "--deep"
+    ],
+    "after": [
+      "C2_precision",
+      "C2_rounding",
+      "C2_frozen",
+      "C2_saturation"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "C2_figures",
+    "cwd": "@C2/runtime",
+    "argv": [
+      "report.py",
+      "@C2/results",
+      "--out",
+      "@C2/results/figures"
+    ],
+    "after": [
+      "C2_audit"
+    ],
+    "outputs": [
+      "C2/results/figures"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_init",
+    "cwd": ".",
+    "argv": [
+      "tools/prepare_runtime.py",
+      "Server10",
+      "@Server10/runtime"
+    ],
+    "after": [
+      "S_matrix"
+    ],
+    "outputs": [
+      "Server10/runtime"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_tests",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "after": [
+      "Server10_init"
+    ],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_B1",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "b1.py",
+      "--out",
+      "@Server10/results/b1"
+    ],
+    "after": [
+      "Server10_tests"
+    ],
+    "outputs": [
+      "Server10/results/b1"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_B1_replay",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "verify_b1.py",
+      "@Server10/results/b1"
+    ],
+    "after": [
+      "Server10_B1"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "Server10_B2",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "b2.py",
+      "--b1",
+      "@Server10/results/b1",
+      "--out",
+      "@Server10/results/b2"
+    ],
+    "after": [
+      "Server10_B1_replay"
+    ],
+    "outputs": [
+      "Server10/results/b2"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_B2_replay",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "verify_b2.py",
+      "--b1",
+      "@Server10/results/b1",
+      "--out",
+      "@Server10/results/b2",
+      "--report",
+      "@Server10/results/replay_receipts/b2_replay.json"
+    ],
+    "after": [
+      "Server10_B2"
+    ],
+    "outputs": [
+      "Server10/results/replay_receipts/b2_replay.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_B2_extra",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "b2_diagnostic.py",
+      "--b2",
+      "@Server10/results/b2",
+      "--out",
+      "@Server10/results/b2_extra"
+    ],
+    "after": [
+      "Server10_B2_replay"
+    ],
+    "outputs": [
+      "Server10/results/b2_extra"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_extra_replay",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "verify_extra.py",
+      "@Server10/results/b2_extra",
+      "@Server10/results/b2"
+    ],
+    "after": [
+      "Server10_B2_extra"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "Server10_A",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "stage_a.py",
+      "--b-root",
+      "@Server10/results",
+      "--probe",
+      "checks/A_probe.json",
+      "--out",
+      "@Server10/results/a"
+    ],
+    "after": [
+      "Server10_extra_replay"
+    ],
+    "outputs": [
+      "Server10/results/a"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_A_replay",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "verify_a.py",
+      "--b-root",
+      "@Server10/results",
+      "--out",
+      "@Server10/results/a",
+      "--report",
+      "@Server10/results/replay_receipts/a_replay.json"
+    ],
+    "after": [
+      "Server10_A"
+    ],
+    "outputs": [
+      "Server10/results/replay_receipts/a_replay.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_link",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "transfer.py",
+      "--a",
+      "@Server10/results/a",
+      "--out",
+      "@Server10/results/link"
+    ],
+    "after": [
+      "Server10_A_replay"
+    ],
+    "outputs": [
+      "Server10/results/link"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_link_replay",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "verify_transfer.py",
+      "--a",
+      "@Server10/results/a",
+      "--out",
+      "@Server10/results/link",
+      "--report",
+      "@Server10/results/replay_receipts/link_replay.json"
+    ],
+    "after": [
+      "Server10_link"
+    ],
+    "outputs": [
+      "Server10/results/replay_receipts/link_replay.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_precision",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "precision.py",
+      "--root",
+      "@Server10/results",
+      "--out",
+      "@Server10/results/precision"
+    ],
+    "after": [
+      "Server10_link_replay"
+    ],
+    "outputs": [
+      "Server10/results/precision"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_rounding",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "rounding_check.py",
+      "@Server10/results",
+      "--out",
+      "@Server10/results/replay_receipts/rounding.csv"
+    ],
+    "after": [
+      "Server10_link_replay"
+    ],
+    "outputs": [
+      "Server10/results/replay_receipts/rounding.csv"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_frozen",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "frozen_encoder.py",
+      "--a",
+      "@Server10/results/a",
+      "--b1",
+      "@Server10/results/b1",
+      "--out",
+      "@Server10/results/replay_receipts/encoder_counterfactual.json"
+    ],
+    "after": [
+      "Server10_link_replay"
+    ],
+    "outputs": [
+      "Server10/results/replay_receipts/encoder_counterfactual.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_saturation",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "saturation_audit.py",
+      "@Server10/results/a",
+      "--out",
+      "@Server10/results/replay_receipts/saturation_audit.json"
+    ],
+    "after": [
+      "Server10_link_replay"
+    ],
+    "outputs": [
+      "Server10/results/replay_receipts/saturation_audit.json"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "Server10_audit",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "audit_release.py",
+      "@Server10/results",
+      "--deep"
+    ],
+    "after": [
+      "Server10_precision",
+      "Server10_rounding",
+      "Server10_frozen",
+      "Server10_saturation"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "Server10_figures",
+    "cwd": "@Server10/runtime",
+    "argv": [
+      "report.py",
+      "@Server10/results",
+      "--out",
+      "@Server10/results/figures"
+    ],
+    "after": [
+      "Server10_audit"
+    ],
+    "outputs": [
+      "Server10/results/figures"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "calibration_comparison",
+    "cwd": ".",
+    "argv": [
+      "tools/compare_calibrations.py",
+      "@.",
+      "@comparison"
+    ],
+    "after": [
+      "C1_replay",
+      "C1_independent",
+      "C2_audit"
+    ],
+    "outputs": [
+      "comparison"
+    ],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "E8c_finite",
+    "cwd": "E8c",
+    "argv": [
+      "finite.py",
+      "--out",
+      "@E8c/finite"
+    ],
+    "after": [
+      "S_matrix",
+      "Z1",
+      "E8a",
+      "runner_tests"
+    ],
+    "outputs": [
+      "E8c/finite"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E8c_frozen",
+    "cwd": "E8c",
+    "argv": [
+      "frozen.py",
+      "--results",
+      "@Server10/results",
+      "--out",
+      "@E8c/frozen"
+    ],
+    "after": [
+      "Server10_link_replay",
+      "S_matrix"
+    ],
+    "outputs": [
+      "E8c/frozen"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E8c_audit",
+    "cwd": "E8c",
+    "argv": [
+      "verify_wire.py",
+      "--results",
+      "@Server10/results",
+      "--out",
+      "@E8c"
+    ],
+    "after": [
+      "E8c_finite",
+      "E8c_frozen"
+    ],
+    "outputs": [],
+    "json_log": true,
+    "gpu": false
+  },
+  {
+    "name": "legacy_tests",
+    "cwd": "legacy/early",
+    "argv": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "pilot_plan",
+    "cwd": "legacy/early",
+    "argv": [
+      "run.py",
+      "plan",
+      "--profile",
+      "pilot"
+    ],
+    "after": [
+      "legacy_tests"
+    ],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E1",
+    "cwd": "legacy/early",
+    "argv": [
+      "run.py",
+      "e1",
+      "--workers",
+      "1",
+      "--out",
+      "@legacy"
+    ],
+    "after": [
+      "pilot_plan"
+    ],
+    "outputs": [
+      "legacy/e1"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E2",
+    "cwd": "legacy/early",
+    "argv": [
+      "run.py",
+      "e2",
+      "--workers",
+      "1",
+      "--out",
+      "@legacy"
+    ],
+    "after": [
+      "pilot_plan"
+    ],
+    "outputs": [
+      "legacy/e2"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E1_E2_exact",
+    "cwd": ".",
+    "argv": [
+      "tools/check_early.py",
+      "@legacy",
+      "@legacy/exact"
+    ],
+    "after": [
+      "E1",
+      "E2"
+    ],
+    "outputs": [
+      "legacy/exact"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "catalogs",
+    "cwd": "legacy/replay",
+    "argv": [
+      "catalogs/verify.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "pilot_inputs",
+    "cwd": "legacy/replay",
+    "argv": [
+      "training/pilot.py"
+    ],
+    "after": [],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E3_E4_replay",
+    "cwd": "legacy/replay",
+    "argv": [
+      "verify_pilot.py"
+    ],
+    "after": [
+      "pilot_inputs"
+    ],
+    "outputs": [],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "archived_tables",
+    "cwd": "legacy/replay",
+    "argv": [
+      "make_tables.py",
+      "--create",
+      "@legacy/archived_tables"
+    ],
+    "after": [
+      "E3_E4_replay"
+    ],
+    "outputs": [
+      "legacy/archived_tables"
+    ],
+    "json_log": false,
+    "gpu": false
+  },
+  {
+    "name": "E3_E4_train",
+    "cwd": ".",
+    "argv": [
+      "tools/pilot_grid.py",
+      "--out",
+      "@legacy/fresh"
+    ],
+    "after": [
+      "pilot_inputs"
+    ],
+    "outputs": [
+      "legacy/fresh"
+    ],
+    "json_log": false,
+    "gpu": true
+  },
+  {
+    "name": "E3_E4_audit",
+    "cwd": ".",
+    "argv": [
+      "tools/pilot_grid.py",
+      "--audit",
+      "--out",
+      "@legacy/fresh",
+      "--report",
+      "@legacy/fresh_audit"
+    ],
+    "after": [
+      "E3_E4_train"
+    ],
+    "outputs": [
+      "legacy/fresh_audit"
+    ],
+    "json_log": false,
+    "gpu": false
+  }
+]

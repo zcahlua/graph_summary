@@ -1,0 +1,19 @@
+# RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip 分片合并说明
+
+受 GitHub 单文件 100 MB 限制，70/70 全量验收结果包 `RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip`（`891,531,344` 字节，约 `850.23 MiB`）按每片 `18 MiB` 切分为 48 个分片（`part_000`–`part_047`）。
+
+## 合并与校验
+
+- **Linux / macOS**:
+  ```bash
+  sha256sum -c parts_sha256.txt
+  cat RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip.part_* > RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip
+  sha256sum RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip
+  ```
+- **Windows (CMD)**:
+  ```cmd
+  copy /b RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip.part_* RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip
+  certutil -hashfile RETURN_COMPLETE_FULL_20261228T151321Z_34c8ded9.zip SHA256
+  ```
+
+合并后 SHA-256 应为：`58773f39aa72ebddc02d8600921c9d8dc780a182560c49ddeddcc526c877881a`。
